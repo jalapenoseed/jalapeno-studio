@@ -1,0 +1,8 @@
+{
+  "default": {"provider": "ollama", "model": "my-local-model"},
+  "roles": {
+    "Review": {"provider": "claude", "model": ""}
+  },
+  "vision": false,
+  "serial": true
+}

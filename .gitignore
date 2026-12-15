@@ -1,0 +1,22 @@
+# Studio state and machine-specific settings
+/runs/
+/temp/
+/projects.json
+*.local.json
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.patch
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+.team-*.tmp

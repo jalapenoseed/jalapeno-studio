@@ -1,0 +1,18 @@
+{
+  "Web game": {
+    "repo": "/absolute/path/to/your/git-repository",
+    "context": ["ui.css", "game.js"],
+    "edit": ["ui.css"],
+    "tests": [["node", "--test"]],
+    "page": "index.html",
+    "viewports": [[390, 844], [844, 390], [1280, 800]],
+    "memory": "Preserve touch and keyboard support."
+  },
+  "Blender": {
+    "blend": "",
+    "memory": "Check scale and material budgets."
+  },
+  "Unreal": {
+    "uproject": "/absolute/path/to/Example.uproject"
+  }
+}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <link rel="icon" href="data:," />
+    <title>Mission Control · Jalapeño Seed</title>
+    <meta name="studio" content="LOCAL_KEY_HERE" />
+    <link rel="stylesheet" href="/studio.css" />
+  </head>
+  <body>
+    <aside id="side">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 44 48" fill="none">
+          <path d="M32 14Q16 8 12 22T1 42Q26 43 35 24Q37 18 32 14" fill="#cbfa79" />
+          <path
+            d="M22 10q7-6 12 0Q35 4 42 3M8 39Q19 34 21 23"
+            stroke="#cbfa79"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+          <path d="M10 38Q19 35 23 23" stroke="#161819" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+        <div>Jalapeño Seed<small>Studio</small></div>
+        <button
+          aria-label="Close missions"
+          id="closeSide"
+          class="plain mobile"
+          style="margin-left: auto"
+        >
+          ✕
+        </button>
+      </div>
+      <button id="new">＋　New mission</button>
+      <div class="row title"><span class="micro">Missions</span><small id="count"></small></div>
+      <div id="history"></div>
+      <footer>
+        <button class="big" style="margin-bottom: 14px" id="pair" hidden>Pair phone</button>
+        <div class="row">
+          <span class="line"><i id="online" class="dot"></i><span id="host">Connecting</span></span
+          ><button id="systems" class="plain">Tools ↗</button>
+        </div>
+        <button id="pause" class="big" style="margin-top: 12px">Pause queue</button>
+      </footer>
+    </aside>
+    <main>
+      <header>
+        <div class="line">
+          <button class="mobile plain" id="menu" aria-label="Open missions">☰</button
+          ><strong>Mission Control</strong><span class="hidePhone muted"> /　Workspace</span>
+        </div>
+        <div class="tags">
+          <span id="tags" class="hidePhone sub"></span><button id="models" hidden>Models ↗</button>
+        </div>
+      </header>
+      <div class="content">
+        <div class="row intro">
+          <h1>Dispatch a mission</h1>
+          <button class="plain" id="memory">Memory ↗</button>
+        </div>
+        <div id="welcome" class="panel" hidden>
+          <div>
+            <div class="micro green">Model setup</div>
+            <h2>Start with one model</h2>
+            <p class="sub">
+              Use it for every role or let it help you connect the rest of your team.
+            </p>
+          </div>
+          <div class="line wrap">
+            <button id="handoff">Copy setup prompt</button>
+            <button id="firstModel" class="primary">Connect a model ↗</button>
+          </div>
+        </div>
+        <div class="composer">
+          <div class="row wrap">
+            <div class="line">
+              <select id="project" aria-label="Project"></select
+              ><select id="mode" aria-label="Mission type"></select>
+            </div>
+            <button class="plain" id="limits">
+              ⚙　<span id="budget">Limits & schedule</span>
+            </button>
+          </div>
+          <textarea
+            id="goal"
+            rows="2"
+            maxlength="3000"
+            placeholder="What should your team accomplish?"
+            aria-label="Mission goal"
+          ></textarea>
+          <div class="row foot">
+            <small id="notice"></small><button class="primary" id="launch">Run demo ↗</button>
+          </div>
+        </div>
+        <div class="row section">
+          <div style="min-width: 0">
+            <div class="line">
+              <h2 id="team">Agent hierarchy</h2>
+              <span id="status" class="pill"></span>
+            </div>
+            <p id="subject" class="sub" style="margin-top: 6px"></p>
+          </div>
+          <button id="stop" hidden>Stop</button>
+        </div>
+        <div id="board">
+          <div class="panel map" id="map"></div>
+          <div class="panel detail" id="detail"></div>
+        </div>
+        <div id="stats"></div>
+        <div class="row wrap">
+          <h2>Activity</h2>
+          <div class="line">
+            <button hidden id="patch">Save patch ↓</button
+            ><button hidden id="download">Save report ↓</button>
+          </div>
+        </div>
+        <div id="log" style="margin-top: 14px"></div>
+      </div>
+    </main>
+    <dialog id="dialog" aria-labelledby="heading">
+      <div class="row">
+        <h2 id="heading"></h2>
+        <button id="close" class="plain" aria-label="Close">✕</button>
+      </div>
+      <div id="form"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script src="/qr.js"></script>
+    <script src="/app.js"></script>
+    <script src="/setup.js"></script>
+  </body>
+</html>

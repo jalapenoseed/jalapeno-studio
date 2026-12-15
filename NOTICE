@@ -1,0 +1,7 @@
+Jalapeño Seed Studio
+
+The MIT license in LICENSE applies to original Studio code.
+qr.js bundles QRCode for JavaScript by Kazuhiko Arase (MIT), as adapted in
+qrcode-terminal and wrapped for a local browser. Its original notices are
+in qr.js and QR-LICENSE.txt, including the upstream Apache 2.0 terms.
+No model weights, third-party CLIs or accounts are distributed with Studio.

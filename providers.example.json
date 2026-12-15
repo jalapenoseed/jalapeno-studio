@@ -1,0 +1,18 @@
+{
+  "local-server": {
+    "label": "My local server",
+    "kind": "chat",
+    "base_url": "http://127.0.0.1:8080/v1"
+  },
+  "gateway": {
+    "label": "My gateway",
+    "kind": "chat",
+    "base_url": "https://api.example.org/v1",
+    "key_env": "MY_GATEWAY_KEY"
+  },
+  "my-runner": {
+    "label": "My text adapter",
+    "kind": "command",
+    "command": ["python3", "/absolute/path/to/my-adapter.py"]
+  }
+}
