@@ -36,7 +36,7 @@ Choose **Test & add** for one short live request, or **Add without test** to set
 1. In **Models**, keep the working model selected as the default. Under **Help me connect**, choose another provider. Ask something specific, such as “I want a local reviewer and a cloud lead. How do I connect LM Studio without sending my repo to the cloud?”
 2. **Get setup guidance** sends the question, target provider, availability summary and added model IDs to the default model once. The request excludes project notes, files, screenshots and credential values. The assistant's prose is advice. Review it before following it.
 3. Select **Set up** for the suggested target. Follow the connection recipe above. List or type the new model and test it if the user agrees.
-4. Ask for guidance again if you want a suggested division of work. **Use these assignments** stages suggestions for review. You can always use **Assign models by role** manually. A role left at **Use default** inherits the default model.
+4. Ask for guidance again if you want a suggested division of work. **Use these assignments** stages suggestions for review. You can always use **Assign models by role** manually. Explicit role assignments stay pinned when you ask for suggestions. Choose **Use default** to unpin a role. Studio supplies connection steps separately from the model’s advice.
 5. Review all destinations and choose **Save team**. Only the default and assigned models are saved. The sequential option helps on low-memory machines. Turn on screenshots only for a trusted Playtest model with image support.
 6. Try a **Plan** with a non-sensitive goal such as “Make a menu usable without a mouse.” A plan makes five calls. Inspect Activity to see the actual routing. A fully local team requires every selected model and tool to run locally. Text from one role can be forwarded to another.
 
@@ -51,9 +51,10 @@ python3 studio_setup.py models ollama
 python3 studio_setup.py test ollama MY_MODEL
 python3 studio_setup.py suggest ollama MY_MODEL --target lmstudio --question "How can I connect a reviewer?"
 python3 studio_setup.py suggest ollama MY_MODEL --candidate lmstudio=SECOND_MODEL
+python3 studio_setup.py suggest ollama MY_MODEL --pin Review=ollama=SECOND_MODEL
 ```
 
-The suggestion command prints advice and a proposed `team` object. It never writes a team. Keep only the inner team object. For manual setup, start from the following minimal JSON in `proposal.local.json`.
+Use the repeatable `--pin` option to reserve a specific model for a role. The suggestion command prints connection steps, advice and a proposed `team` object. It never writes a team. Keep only the inner team object. For manual setup, start from the following minimal JSON in `proposal.local.json`.
 
 ```json
 {

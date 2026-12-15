@@ -142,11 +142,18 @@ with tempfile.TemporaryDirectory() as temp:
                 p.fill("#setupQuestion", "How do I connect my second model?")
                 p.click("#askModel")
                 p.wait_for_selector("#preview")
+                assert "no API key" in p.inner_text("#steps")
                 p.click("#openTarget")
                 assert p.input_value("#provider") == "ollama"
                 p.click("#preview")
                 screen("suggest")
                 assert "second-4b" in p.locator('[data-roleidx="4"] option:checked').inner_text()
+                p.select_option('[data-roleidx="4"]', "0")
+                p.click("#askModel")
+                p.wait_for_selector("#preview")
+                p.click("#preview")
+                assert "sample-7b" in p.locator('[data-roleidx="4"] option:checked').inner_text()
+                p.select_option('[data-roleidx="4"]', "1")
                 p.click("#saveTeam")
                 p.wait_for_selector("#dialog", state="hidden")
                 assert p.input_value("#mode") == "Plan"

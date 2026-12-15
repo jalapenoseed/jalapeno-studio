@@ -415,7 +415,11 @@ def handle(d, local):
                 return studio_setup.test_connection(d["model"])
             if action == "suggest":
                 return studio_setup.suggest(
-                    d["model"], d.get("candidates", []), d.get("question", ""), d.get("target", "")
+                    d["model"],
+                    d.get("candidates", []),
+                    d.get("question", ""),
+                    d.get("target", ""),
+                    d.get("pinned", {}),
                 )
             with lock:
                 team = studio_setup.save_team(d["team"])

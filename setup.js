@@ -81,16 +81,17 @@ function openModels() {
         <label>Help me connect<select id="setupTarget"><option value="">Recommend a next step</option>${providerOptions}</select></label>
         <textarea id="setupQuestion" rows="2" maxlength="600" aria-label="Setup question" placeholder="How can I add a local model for code review?"></textarea>
         <button id="askModel" class="big marg">Get setup guidance ↗</button>
-        <p>One call shares your question, tool availability and added model IDs with the default model. Leave out keys and private details.</p>
+        <p>One call shares your question, tool availability, model IDs and pinned roles with the default model. Leave out keys and private details.</p>
         <div hidden id="stepReply">
-          <span class="micro green">Suggested setup</span>
+          <div id="steps"></div>
+          <span class="micro green">Model suggestion</span>
           <p id="answer"></p>
           <button hidden id="openTarget" class="smallButton"></button>
           <div id="suggested" class="marg"></div>
           <button class="big marg" id="preview">Use these assignments</button>
         </div>
       </div>
-      <details id="rolePicker" class="marg"><summary id="roleSummary">Assign models by role</summary><div id="roleRows"></div></details>
+      <details id="rolePicker" class="marg"><summary id="roleSummary">Assign models by role</summary><p>Explicit role selections stay pinned when you ask for advice. Choose Use default to unpin.</p><div id="roleRows"></div></details>
       <label class="choice"><input id="serial" type="checkbox">Run specialists one at a time to save memory</label>
       <label class="choice"><input id="vision" type="checkbox">Share project screenshots with Playtest</label>
       <p id="summary"></p>
@@ -197,6 +198,7 @@ function openModels() {
         el.onchange = () => {
           if (el.value === "") delete draftTeam.roles[role];
           else draftTeam.roles[role] = choices[el.value];
+          $("stepReply").hidden = true;
           teamSummary();
         };
       });
@@ -212,6 +214,9 @@ function openModels() {
   if (choices.length > 1) $("rolePicker").open = true;
   $("copySetup").onclick = copyPrompt;
   $("provider").onchange = changeProvider;
+  $("setupTarget").onchange = () => {
+    $("stepReply").hidden = true;
+  };
   $("defaultChoice").onchange = () => {
     draftTeam.default = choices[$("defaultChoice").value];
     $("stepReply").hidden = true;
@@ -286,16 +291,25 @@ function openModels() {
   $("testModel").onclick = () => add(true);
   $("askModel").onclick = () =>
     work("Asking " + modelLabel(draftTeam.default) + " for setup help…", async () => {
-      const target = $("setupTarget").value;
+      const requested = $("setupTarget").value;
       const r = await request("action", {
         action: "suggest",
-        target,
+        target: requested,
+        pinned: draftTeam.roles,
         model: draftTeam.default,
         candidates: choices.filter((c) => !sameModel(c, draftTeam.default)),
         question: $("setupQuestion").value,
       });
       if (!currentPanel()) return;
+      const target = r.target;
       proposed = r.team;
+      $("steps").innerHTML = target
+        ? '<span class="micro green">Studio instructions · ' +
+          esc(S.providers[target].label) +
+          "</span><ol>" +
+          r.steps.map((step) => "<li>" + esc(step) + "</li>").join("") +
+          "</ol>"
+        : "";
       $("answer").textContent = r.advice;
       $("openTarget").hidden = !target;
       if (target) {
@@ -317,7 +331,7 @@ function openModels() {
       $("stepReply").scrollIntoView({ block: "nearest" });
     });
   $("preview").onclick = () => {
-    draftTeam.roles = { ...draftTeam.roles, ...proposed.roles };
+    draftTeam.roles = { ...proposed.roles, ...draftTeam.roles };
     drawChoices();
     $("rolePicker").open = true;
     $("rolePicker").scrollIntoView({ block: "nearest" });

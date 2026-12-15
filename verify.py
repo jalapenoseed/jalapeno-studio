@@ -74,7 +74,9 @@ with tempfile.TemporaryDirectory() as tmp:
         models.add_profiles,
         dict(
             bad=dict(
-                kind="chat", label="No credentials", base_url="https://user:example@example.invalid/v1"
+                kind="chat",
+                label="No credentials",
+                base_url="https://user:example@example.invalid/v1",
             )
         ),
     )
@@ -115,6 +117,13 @@ with tempfile.TemporaryDirectory() as tmp:
         invalid(suggest, default, [], canary)
     with patch.object(s.studio_setup, "generate", return_value=("Choose a model", 0, 0)):
         assert suggest(default, [])["team"]["roles"] == {}
+    wrong = json.dumps({"advice": "Get a key", "assignments": {"Review": 0, "Engineering": 1}})
+    with patch.object(s.studio_setup, "generate", return_value=(wrong, 0, 0)):
+        fixed = suggest(default, [other], "Review", "ollama", {"Review": other})
+        assert fixed["team"]["roles"] == {"Review": other}
+        assert "no API key" in fixed["steps"][0] and "Get a key" not in fixed["advice"]
+        invalid(suggest, default, [], "", "ollama", {"Review": other})
+    print("PASS  Pinned roles and local credential instructions")
     print("PASS  Model settings, first-run assistant, untrusted suggestions and host-only setup")
     models.add_profiles(
         {
